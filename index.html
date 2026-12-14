@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="description" content="bcc666 的工程作品集。通过可复核的实验数据与源码，了解单卡大模型推理评测和基金数据质量审计两个项目。">
+  <title>bcc666 · 工程作品集</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap">
+  <a class="brand" href="#main" lang="en">bcc666<span aria-hidden="true">.</span></a>
+  <nav aria-label="主导航"><a href="#work">项目</a><a href="https://github.com/bcc666">GitHub ↗</a></nav>
+</header>
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-copy">
+      <p class="eyebrow">工程作品集</p>
+      <h1 id="intro-title">推理性能<br>与数据工程<span>.</span></h1>
+      <p class="lead">我是 bcc666。我用小规模实验测量模型推理的开销，也做能从原始记录重建结果的数据工具。</p>
+      <a class="button" href="#work">查看项目 <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="chart">
+      <figcaption>单卡推理实验 <span>RTX 2080 Ti</span></figcaption>
+      <div class="metric">14.1<span>×</span></div>
+      <p>Batch 1 → 16 的总吞吐量变化</p>
+      <div class="bars" aria-label="各批大小的总吞吐量，单位为 token 每秒">
+        <div style="--height:7.07%"><b>45.6</b><small>1</small></div>
+        <div style="--height:13.21%"><b>85.2</b><small>2</small></div>
+        <div style="--height:25%"><b>161.3</b><small>4</small></div>
+        <div style="--height:51.12%"><b>329.8</b><small>8</small></div>
+        <div style="--height:100%"><b>645.1</b><small>16</small></div>
+      </div>
+      <div class="axis">批大小 <span>总吞吐量 · tok/s</span></div>
+    </figure>
+  </section>
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">项目选集</h2>
+    <article>
+      <div><p class="eyebrow">模型推理</p><h3>一张显卡能同时处理多少请求？</h3>
+      <p class="stack">PyTorch · Transformers · CUDA</p></div>
+      <div><p>在 RTX 2080 Ti 上运行 Qwen2.5-0.5B-Instruct，使用同一提示词，每条请求固定生成 64 个 token。逐档改变批大小，同时记录整批耗时、总吞吐量和峰值显存。</p>
+      <p>批大小从 1 增至 16，总吞吐量从 45.6 升至 645.1 tok/s，整批耗时从 1.40 秒增至 1.59 秒。这个结果描述的是固定长度、同时到达的请求；线上排队和长短混合请求需要单独测量。</p>
+      <div class="links"><a href="https://github.com/bcc666/llm-inference-benchmark">实验方法与源码 ↗</a><a href="https://github.com/bcc666/llm-inference-benchmark/blob/master/results/w39/sweep_batch.csv">原始测量表 ↗</a></div></div>
+    </article>
+    <article>
+      <div><p class="eyebrow">数据工程</p><h3>让基金收益数据可以复算</h3>
+      <p class="stack">Python · pandas · Parquet · pytest</p></div>
+      <div><p>基金分红或份额拆分时，直接用相邻两天的单位净值计算收益，可能把份额变化当成亏损。CrossFund Lab 同时保存净值、分红和拆分记录，用它们独立复算收益，再与披露值核对。</p>
+      <p>采集阶段冻结原始快照并记录来源和校验值。后续可以离线重建标准化数据，再从审计报告定位异常。仓库附有合成数据测试，可单独检查快照、标准化和质量规则。</p>
+      <div class="links"><a href="https://github.com/bcc666/crossfund-lab">项目源码 ↗</a><a href="https://github.com/bcc666/crossfund-lab/tree/main/tests">审计测试用例 ↗</a></div></div>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><span>bcc666</span><a href="https://github.com/bcc666">GitHub 个人资料 ↗</a></footer>
+</body>
+</html>
